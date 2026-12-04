@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador SPIKE Prime · Cohete</title>
+  <meta name="description" content="Challenge #5: simulador virtual de LEGO SPIKE Prime con Python, tres sensores y una misión de ensamblaje del cohete.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=1">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>Ensamblaje autónomo del cohete · Simulador SPIKE Prime</h1>
+      <p>Python con la sintaxis de SPIKE Prime · tres sensores · escenario configurable ·
+        <a href="../">← volver al Challenge #4</a></p>
+    </div>
+    <span id="estado-python" class="pildora cargando">Cargando Python…</span>
+  </header>
+
+  <main class="tablero">
+    <!-- Campo -->
+    <section class="col-campo">
+      <div class="tarjeta">
+        <div class="barra">
+          <h2>Escenario <span class="suave">(medidas en mm)</span></h2>
+          <div class="acciones">
+            <button id="btn-agregar" class="btn gris">＋ Obstáculo</button>
+            <button id="btn-eliminar" class="btn gris" disabled>🗑 Eliminar</button>
+            <button id="btn-girar-izq" class="btn gris" title="Girar la salida del robot 15° a la izquierda">⟲</button>
+            <button id="btn-girar-der" class="btn gris" title="Girar la salida del robot 15° a la derecha">⟳</button>
+            <button id="btn-escenario" class="btn gris">↺ Escenario por defecto</button>
+          </div>
+        </div>
+        <p class="suave ayuda">Arrastra los obstáculos (gris) o el robot para moverlos. Selecciona un obstáculo y
+          pulsa <kbd>Supr</kbd> o 🗑 para borrarlo. La configuración se conserva entre pruebas.</p>
+        <svg id="campo" viewBox="-20 -20 1840 1040" role="img" aria-label="Campo del simulador visto desde arriba"></svg>
+        <div class="reproduccion">
+          <button id="btn-ejecutar" class="btn verde" disabled>▶ Ejecutar</button>
+          <button id="btn-detener" class="btn rojo">■ Detener</button>
+          <button id="btn-reiniciar" class="btn gris">↺ Reiniciar robot</button>
+          <label>Velocidad
+            <select id="velocidad">
+              <option value="0.5">0,5×</option><option value="1" selected>1×</option>
+              <option value="2">2×</option><option value="4">4×</option>
+            </select>
+          </label>
+          <span class="reloj">⏱ <strong id="tiempo">0,00 s</strong></span>
+          <span id="op1" class="op">Operación 1 · sección</span>
+          <span id="op2" class="op">Operación 2 · punta</span>
+        </div>
+      </div>
+
+      <div class="fila-paneles">
+        <section class="tarjeta">
+          <h2>Sensores <span class="suave">(lectura en vivo)</span></h2>
+          <div class="sensores">
+            <div class="sensor"><span class="puerto">E</span><div><small>Color</small>
+              <strong id="s-color"><i id="s-muestra" class="muestra"></i> —</strong></div></div>
+            <div class="sensor"><span class="puerto">B</span><div><small>Fuerza (tacto)</small>
+              <strong id="s-fuerza">—</strong></div></div>
+            <div class="sensor"><span class="puerto">F</span><div><small>Distancia</small>
+              <strong id="s-distancia">—</strong></div></div>
+            <div class="sensor"><span class="puerto">A</span><div><small>Pinza (motor A)</small>
+              <strong id="s-pinza">abierta · 0°</strong></div></div>
+            <div class="sensor"><span class="puerto hub">⌂</span><div><small>Giro (yaw)</small>
+              <strong id="s-yaw">0,0°</strong></div></div>
+            <div class="sensor"><span class="puerto hub">▦</span><div><small>Matriz de luces</small>
+              <strong id="s-matriz">—</strong></div></div>
+          </div>
+        </section>
+        <section class="tarjeta">
+          <h2>Puertos del robot virtual</h2>
+          <ul class="puertos">
+            <li><b>A</b> motor de la pinza (manipulador)</li>
+            <li><b>B</b> sensor de fuerza · tope frontal</li>
+            <li><b>C</b> motor izquierdo · <b>D</b> motor derecho</li>
+            <li><b>E</b> sensor de color · abajo, al frente</li>
+            <li><b>F</b> sensor de distancia · al frente</li>
+          </ul>
+          <p class="suave nota">Distancia sin lectura válida (nada a menos de 2000 mm): <code>-1</code>.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Código y resultados -->
+    <section class="col-codigo">
+      <div class="tarjeta">
+        <div class="barra">
+          <h2>Programa Python (SPIKE Prime)</h2>
+          <select id="programa" aria-label="Cargar un programa de ejemplo"></select>
+        </div>
+        <div class="editor">
+          <div id="numeros" class="numeros" aria-hidden="true"></div>
+          <div class="editor-cuerpo">
+            <pre id="resaltado" class="resaltado" aria-hidden="true"></pre>
+            <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off"
+                      aria-label="Código Python del programa"></textarea>
+          </div>
+        </div>
+      </div>
+      <div id="resultado" class="resultado">Cargando el intérprete de Python…</div>
+      <section class="tarjeta">
+        <h2>Registro</h2>
+        <div id="registro" class="registro"></div>
+      </section>
+      <section class="tarjeta">
+        <h2>Lecturas pedidas por el programa</h2>
+        <div class="tabla-lecturas">
+          <table>
+            <thead><tr><th>t (s)</th><th>Línea</th><th>Sensor</th><th>Puerto</th><th>Valor</th></tr></thead>
+            <tbody id="lecturas"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie suave">
+    El programa se valida con <code>ast</code> y se ejecuta con Python 3 en el navegador (Pyodide), usando
+    <code>spike_sim.py</code> del repositorio. Lista de llamadas admitidas en el README.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

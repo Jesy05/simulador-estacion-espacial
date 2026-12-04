@@ -3,6 +3,10 @@
 Simulador de un robot que recoge un módulo de comunicaciones y lo entrega en la zona de
 ensamblaje. Recibe código Python, lo valida con `ast` y ejecuta las instrucciones paso a paso.
 
+> **Challenge #5** (simulador de LEGO SPIKE Prime con tres sensores, que amplía este proyecto): ver la
+> carpeta [`challenge5/`](challenge5/README.md) ·
+> [versión web](https://jesy05.github.io/simulador-estacion-espacial/challenge5/).
+
 ## Archivos
 
 | Archivo | Qué contiene |
