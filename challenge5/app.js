@@ -9,6 +9,7 @@ const PROGRAMAS = [
   ["prueba_color.py", "Prueba · sensor de color"],
   ["prueba_tacto.py", "Prueba · sensor de fuerza (tacto)"],
   ["prueba_ultrasonido.py", "Prueba · sensor de distancia"],
+  ["prueba_rodear_obstaculo.py", "Prueba · frenar y rodear un obstáculo"],
   ["prueba_no_compatible.py", "Prueba · instrucción no compatible"],
   ["prueba_ciclo_infinito.py", "Prueba · ciclo sin fin"],
   ["prueba_puerto_equivocado.py", "Prueba · puerto equivocado"],

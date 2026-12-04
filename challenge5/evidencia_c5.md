@@ -139,6 +139,31 @@ Bloqueos de motores (errores de alineación): 0
 Estado: incompleta
 ```
 
+## Frenar a 150 mm y rodear un obstáculo agregado
+
+- Programa: `programas/prueba_rodear_obstaculo.py`
+- Escenario: Obstáculo de 120 × 120 mm agregado con centro en (450, 400)
+- ¿Resultado esperado? **Sí**
+
+Salida del programa (`print`):
+
+```
+Obstáculo a 70 mm: lo rodeo
+Llegué a la plataforma después de rodear 1 obstáculo(s)
+```
+
+Resumen del simulador:
+
+```
+Tiempo simulado: 9.16 s
+Operación 1 (sección integrada): no
+Operación 2 (punta colocada): no
+Operaciones logradas: 0 de 2
+Contactos con obstáculos o bordes: 0
+Bloqueos de motores (errores de alineación): 0
+Estado: incompleta
+```
+
 ## Instrucción no compatible
 
 - Programa: `programas/prueba_no_compatible.py`

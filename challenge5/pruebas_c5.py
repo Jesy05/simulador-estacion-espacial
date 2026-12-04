@@ -52,6 +52,10 @@ prueba("Ultrasonido: obstáculo agregado en (450, 400)", "prueba_ultrasonido.py"
 prueba("Ultrasonido: el mismo obstáculo movido a (560, 400)", "prueba_ultrasonido.py", con_obstaculo(560, 400),
        lambda r: "Lectura inicial: 190 mm" in impresos(r) and r["resumen"]["contactos"] == 0,
        "El obstáculo anterior movido a (560, 400)")
+prueba("Frenar a 150 mm y rodear un obstáculo agregado", "prueba_rodear_obstaculo.py", con_obstaculo(450, 400, 120, 120),
+       lambda r: r["resumen"]["contactos"] == 0 and r["resumen"]["bloqueos"] == 0
+       and "Llegué a la plataforma después de rodear 1 obstáculo(s)" in impresos(r),
+       "Obstáculo de 120 × 120 mm agregado con centro en (450, 400)")
 # --- validación y límites ---------------------------------------------------------
 prueba("Instrucción no compatible", "prueba_no_compatible.py", None,
        lambda r: r["error"]["tipo"] == "codigo" and r["error"]["linea"] == 10 and r["resumen"]["tiempo_s"] == 0)
