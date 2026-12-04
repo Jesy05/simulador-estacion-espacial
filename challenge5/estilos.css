@@ -73,6 +73,18 @@ select { background: var(--panel-2); color: var(--texto); border: 1px solid var(
 .puertos b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #f59e0b; color: #111; font-size: 12px; }
 .nota { font-size: 13px; margin: 8px 0 0; }
 
+/* Pestañas y bloques */
+.pestanas { display: flex; gap: 6px; }
+.pestana { background: var(--panel-2); color: var(--texto); border: 0; border-radius: 10px; padding: 8px 14px;
+  font: 700 13px Inter, sans-serif; cursor: pointer; }
+.pestana.activa { background: var(--acento); }
+.pestana:disabled { opacity: .5; cursor: not-allowed; }
+.blockly { height: 430px; border-radius: 10px; overflow: hidden; border: 1px solid var(--borde); background: #fff; }
+.aviso-vista { font-size: 12.5px; margin: 0 0 8px; }
+.blockly .blocklyToolboxDiv { background: #1b2546; }
+.blockly .blocklyTreeLabel { color: #e6ebff; font: 600 13px Inter, sans-serif; }
+.blockly .blocklyTreeRow:hover { background: #2a3766; }
+
 /* Editor */
 .editor { display: flex; font-family: var(--mono); font-size: 13.5px; line-height: 21px; height: 430px;
   border-radius: 10px; overflow: hidden; border: 1px solid var(--borde); }

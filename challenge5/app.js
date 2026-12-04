@@ -312,7 +312,7 @@ function resultado(tipo, textoR) {
 
 function bloquear(si) {
   app.reproduciendo = si;
-  for (const id of ["#btn-ejecutar", "#btn-agregar", "#btn-eliminar", "#btn-escenario", "#btn-reiniciar", "#programa", "#btn-girar-izq", "#btn-girar-der"])
+  for (const id of ["#btn-ejecutar", "#btn-agregar", "#btn-eliminar", "#btn-escenario", "#btn-reiniciar", "#programa", "#btn-girar-izq", "#btn-girar-der", "#tab-python", "#tab-bloques"])
     $(id).disabled = si || (id === "#btn-eliminar" && !app.seleccionado);
   $("#codigo").readOnly = si;
 }
@@ -326,6 +326,7 @@ function ejecutar() {
 
 function ejecutarAhora() {
   $("#btn-ejecutar").disabled = false;
+  if (app.vista === "bloques") { $("#codigo").value = BLOQUES_SPIKE.codigo(); pintarEditor(); }
   const r = JSON.parse(app.py.globals.get("spike_sim").ejecutar_json($("#codigo").value, JSON.stringify(app.escenario)));
   app.resultado = r;
   $("#registro").innerHTML = "";
@@ -466,9 +467,35 @@ function registrar(t, tipo = "") {
 }
 
 // ---------------------------------------------------------------------------
+// Vista de bloques (Blockly): genera el Python de SPIKE Prime
+// ---------------------------------------------------------------------------
+app.vista = "python";
+function cambiarVista(vista) {
+  if (app.reproduciendo || vista === app.vista) return;
+  app.vista = vista;
+  $("#tab-python").classList.toggle("activa", vista === "python");
+  $("#tab-bloques").classList.toggle("activa", vista === "bloques");
+  $("#blockly").hidden = vista !== "bloques";
+  $("#vista-python").hidden = vista !== "python";
+  $("#aviso-vista").hidden = false;
+  if (vista === "bloques") {
+    if (!app.bloquesListos) {
+      BLOQUES_SPIKE.crear($("#blockly"), (codigo) => { if (app.vista === "bloques") { $("#codigo").value = codigo; pintarEditor(); } });
+      app.bloquesListos = true;
+    }
+    BLOQUES_SPIKE.redimensionar();
+    $("#codigo").value = BLOQUES_SPIKE.codigo();
+    pintarEditor();
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Eventos
 // ---------------------------------------------------------------------------
 function enlazar() {
+  $("#tab-python").addEventListener("click", () => cambiarVista("python"));
+  $("#tab-bloques").addEventListener("click", () => cambiarVista("bloques"));
+  window.addEventListener("resize", () => BLOQUES_SPIKE.redimensionar());
   enlazarArrastre();
   $("#btn-ejecutar").addEventListener("click", ejecutar);
   $("#btn-detener").addEventListener("click", detener);
@@ -485,7 +512,11 @@ function enlazar() {
     escenarioCambiado();
     reiniciarRobot();
   });
-  $("#programa").addEventListener("change", async (e) => { await cargarPrograma(e.target.value); reiniciarRobot(); });
+  $("#programa").addEventListener("change", async (e) => {
+    cambiarVista("python");            // los programas de ejemplo están escritos en Python
+    await cargarPrograma(e.target.value);
+    reiniciarRobot();
+  });
   document.addEventListener("keydown", (e) => {
     if ((e.key === "Delete" || e.key === "Supr") && document.activeElement !== $("#codigo")) eliminarObstaculo();
   });

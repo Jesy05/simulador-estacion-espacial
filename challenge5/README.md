@@ -11,6 +11,7 @@ un robot virtual con tres sensores y muestra el recorrido en un escenario 2D con
 | Archivo | Qué contiene |
 |---|---|
 | `spike_sim.py` | **Motor del simulador.** Escenario, física del robot, sensores, API de SPIKE Prime simulada, validación con `ast`, límites de ejecución. Funciona en consola y en el navegador. |
+| `bloques.js` | Bloques de SPIKE Prime (Blockly) y su generador de Python. |
 | `index.html`, `app.js`, `estilos.css` | Interfaz web: escenario editable, editor de Python, reproducción del recorrido, sensores en vivo, registro y lecturas. |
 | `programas/mision_optimizada.py` | **Programa de ejemplo de la misión** (versión ajustada), listo para ejecutar. |
 | `programas/mision_inicial.py` | Versión inicial de la misión, para comparar antes y después del ajuste. |
@@ -29,7 +30,11 @@ python -m http.server 8000
 ```
 y abre `http://localhost:8000/challenge5/`.
 
-1. Elige un programa en la lista de arriba del editor, o escribe o pega el tuyo.
+1. Elige un programa en la lista de arriba del editor, o escribe o pega el tuyo. También puedes
+   programar con **🧩 Bloques** (Blockly): hay bloques de movimiento, pinza, los tres sensores,
+   esperar, matriz de luces y sonido, más `si`, `repetir mientras/hasta`, variables y operaciones.
+   Los bloques generan el Python de SPIKE Prime que se ve en la pestaña **🐍 Python**, y ese código
+   pasa por la misma validación con `ast` y el mismo simulador.
 2. Configura el escenario:
    - **＋ Obstáculo** agrega uno.
    - Arrastra los obstáculos o el robot para moverlos.

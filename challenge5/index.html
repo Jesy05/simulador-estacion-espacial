@@ -7,7 +7,7 @@
   <meta name="description" content="Challenge #5: simulador virtual de LEGO SPIKE Prime con Python, tres sensores y una misión de ensamblaje del cohete.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=1">
+  <link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
   <header class="cabecera">
@@ -88,10 +88,16 @@
     <section class="col-codigo">
       <div class="tarjeta">
         <div class="barra">
-          <h2>Programa Python (SPIKE Prime)</h2>
+          <div class="pestanas">
+            <button id="tab-python" class="pestana activa">🐍 Python</button>
+            <button id="tab-bloques" class="pestana">🧩 Bloques</button>
+          </div>
           <select id="programa" aria-label="Cargar un programa de ejemplo"></select>
         </div>
-        <div class="editor">
+        <p id="aviso-vista" class="suave aviso-vista" hidden>Los bloques generan el Python de SPIKE Prime que se ve en la
+          pestaña Python. Los cambios hechos a mano en Python no vuelven a los bloques.</p>
+        <div id="blockly" class="blockly" hidden></div>
+        <div class="editor" id="vista-python">
           <div id="numeros" class="numeros" aria-hidden="true"></div>
           <div class="editor-cuerpo">
             <pre id="resaltado" class="resaltado" aria-hidden="true"></pre>
@@ -123,6 +129,11 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/blockly_compressed.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/blocks_compressed.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/python_compressed.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/msg/es.js"></script>
+  <script src="bloques.js?v=1"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
